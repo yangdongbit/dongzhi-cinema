@@ -32,7 +32,8 @@ async function doSearch() {
   degraded.value = false
   list.value = []
   try {
-    const { data: res } = await searchVideos(wd.value) // 主源+备用源一次全返回
+    // 主源+备用源一次全返回；URL 带 local=1 时强制本地兜底（演示降级）
+    const { data: res } = await searchVideos(wd.value, undefined, 1, route.query.local === '1')
     if (res.code === 200) {
       list.value = res.data.list
       total.value = res.data.total

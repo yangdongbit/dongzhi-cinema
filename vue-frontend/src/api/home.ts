@@ -66,9 +66,11 @@ export function getHomeFeed(limit = 24, random = false) {
  * 传 source='main'|'backup' 可单独查一个源。
  * 首次握手约 5~20 秒，60 秒缓存内秒回，超时放宽到 60s。
  */
-export function searchVideos(wd: string, source?: 'main' | 'backup', page = 1) {
+export function searchVideos(wd: string, source?: 'main' | 'backup', page = 1, local = false) {
+  const params: Record<string, string | number> = source ? { wd, source, page } : { wd, page }
+  if (local) params.local = 1 // 演示/调试：强制本地兜底降级
   return request.get<ApiResult<SearchResult>>('/java/api/video/search', {
-    params: source ? { wd, source, page } : { wd, page },
+    params,
     timeout: 60000,
   })
 }
