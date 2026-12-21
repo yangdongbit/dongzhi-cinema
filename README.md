@@ -18,3 +18,8 @@ Servlet + Vue3 前后端分离影视站：在线播放（HLS 代理）、Redis �
 ## 说明
 - 搜索兜底演示：`/search?wd=片名&local=1`。
 - AI 密钥不入库（安全），运行 AI 功能需自行配置。
+
+## 演示视频
+
+[docs/demo.mp4](docs/demo.mp4)（约 105 秒）：首页推荐 → 搜索（缓存秒回）→ 站内播放 → 上游故障本地兜底降级（local=1）→ GitHub 仓库。
+
