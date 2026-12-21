@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+*.war
+.idea/
+.vscode/
+*.iml
+token.txt
+cp.txt
+*.log

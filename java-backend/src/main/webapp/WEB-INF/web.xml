@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>java-backend</display-name>
+
+    <!-- ========== 监听器（考核要求） ========== -->
+    <!-- 应用启动/销毁监听：初始化 Druid 连接池 -->
+    <listener>
+        <listener-class>com.dong.listener.AppInitListener</listener-class>
+    </listener>
+    <!-- 在线人数统计：Session 创建/销毁监听 -->
+    <listener>
+        <listener-class>com.dong.listener.OnlineCountListener</listener-class>
+    </listener>
+    <!-- 个性化推荐自动刷新：初始化 Redis + 每分钟扫描到期用户（每用户 30 分钟重新生成） -->
+    <listener>
+        <listener-class>com.dong.listener.RecommendRefreshListener</listener-class>
+    </listener>
+
+    <!-- ========== 过滤器（考核要求） ========== -->
+    <!-- 统一 UTF-8 编码 -->
+    <filter>
+        <filter-name>encodingFilter</filter-name>
+        <filter-class>com.dong.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>encodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 跨域过滤器：允许 Vue 开发服务器（5173 端口）访问 -->
+    <filter>
+        <filter-name>corsFilter</filter-name>
+        <filter-class>com.dong.filter.CorsFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>corsFilter</filter-name>
+        <url-pattern>/api/*</url-pattern>
+    </filter-mapping>
+    <!-- 评论配图（后端磁盘文件流输出）也允许跨域，前端 <img> 直连 8080 时用 -->
+    <filter-mapping>
+        <filter-name>corsFilter</filter-name>
+        <url-pattern>/upload/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 自动登录过滤器：Session 失效时凭“记住我”Cookie 恢复登录态（必须在 loginFilter 之前） -->
+    <filter>
+        <filter-name>autoLoginFilter</filter-name>
+        <filter-class>com.dong.filter.AutoLoginFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>autoLoginFilter</filter-name>
+        <url-pattern>/api/*</url-pattern>
+    </filter-mapping>
+
+    <!-- 登录校验过滤器：保护需要登录的接口 -->
+    <filter>
+        <filter-name>loginFilter</filter-name>
+        <filter-class>com.dong.filter.LoginFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>loginFilter</filter-name>
+        <url-pattern>/api/user/*</url-pattern>
+    </filter-mapping>
+    <!-- 观看历史接口同样需要登录 -->
+    <filter-mapping>
+        <filter-name>loginFilter</filter-name>
+        <url-pattern>/api/history/*</url-pattern>
+    </filter-mapping>
+    <!-- 个性化推荐接口同样需要登录（推荐是按用户观看历史生成的） -->
+    <filter-mapping>
+        <filter-name>loginFilter</filter-name>
+        <url-pattern>/api/recommend/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Session 有效期：30 分钟 -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+</web-app>

@@ -1,0 +1,71 @@
+/* 冬至放映厅 · 全局样式（浅色主题） */
+:root {
+  --bg: #f7f8fa;
+  --bg-soft: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f1f3f7;
+  --border: rgba(0, 0, 0, 0.08);
+  --text: #24292f;
+  --text-2: #6b7280;
+  --accent: #f97316;
+  --accent-2: #fb923c;
+  --qq-blue: #12b7f5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    'PingFang SC',
+    'Microsoft YaHei',
+    Inter,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d3d8e0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
