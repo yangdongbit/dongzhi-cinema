@@ -84,15 +84,15 @@ const cards = computed<VideoItem[]>(() =>
       <button class="btn-search" @click="onSearch">搜 索</button>
     </div>
 
+    <div v-if="degraded && !loading && !error" class="degraded">
+      上游资源站暂不可用，已降级为本地片库结果；播放过的影片仍可正常播放。
+    </div>
     <div v-if="loading" class="state">
       正在全网找片…首次搜索需要 5~20 秒安全校验，请稍候
     </div>
     <div v-else-if="error" class="state">
       {{ error }}
       <button class="retry" @click="doSearch">重试</button>
-    </div>
-    <div v-else-if="degraded" class="degraded">
-      上游资源站暂不可用，已降级为本地片库结果；播放过的影片仍可正常播放。
     </div>
     <div v-else-if="cards.length" class="grid">
       <VideoCard v-for="v in cards" :key="v.name + v.year" :video="v" />

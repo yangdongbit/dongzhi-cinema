@@ -1,4 +1,4 @@
-# 冬至放映厅（JavaEE 期末项目）
+﻿# 冬至放映厅（JavaEE 期末项目）
 
 Servlet + Vue3 前后端分离影视站：在线播放（HLS 代理）、Redis 三级缓存、AI 个性化推荐（LangChain4j/千问）、
 监听器定时刷新、过滤器、MVC 分层、Cookie/Session。上游资源站瞬时不可用时搜索自动降级为本地片库兜底。
@@ -21,5 +21,5 @@ Servlet + Vue3 前后端分离影视站：在线播放（HLS 代理）、Redis �
 
 ## 演示视频
 
-[docs/demo.mp4](docs/demo.mp4)（约 105 秒）：首页推荐 → 搜索（缓存秒回）→ 站内播放 → 上游故障本地兜底降级（local=1）→ GitHub 仓库。
+[docs/demo.mp4](docs/demo.mp4)（约 2 分 12 秒，含原声）：首页推荐、搜索与站内播放、上游故障本地兜底降级（local=1）等项目演示。
 
